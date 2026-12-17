@@ -1,16 +1,99 @@
-# React + Vite
+# React Image Gallery
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Ek responsive image gallery application jo React aur Vite ke saath banayi gayi hai. Isme 16 images ki thumbnail grid aur large image preview modal available hai.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 4-column responsive image grid
+- High-resolution image preview modal
+- Previous aur Next image navigation
+- Previous/Next thumbnails
+- Circular navigation — last image ke baad first aur first se pehle last image open hoti hai
+- Close button se preview band karna
+- Dark theme UI
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite 8
+- JavaScript (ES Modules)
+- CSS
+- ESLint
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+gallery/
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── assets/
+│   ├── images/
+│   │   ├── large/       # Large preview images
+│   │   └── small/       # Gallery thumbnails
+│   ├── App.jsx          # Gallery aur modal logic
+│   ├── App.css
+│   ├── index.css        # Main application styles
+│   └── main.jsx         # React entry point
+├── eslint.config.js
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20 ya usse newer
+- npm
+
+### Installation
+
+1. Project directory mein jaayein:
+
+```bash
+cd gallery
+```
+
+2. Dependencies install karein:
+
+```bash
+npm install
+```
+
+3. Development server start karein:
+
+```bash
+npm run dev
+```
+
+4. Browser mein Vite ke provided local URL ko open karein, usually:
+
+```text
+http://localhost:5173
+```
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Development server start karta hai |
+| `npm run build` | Production build banata hai |
+| `npm run preview` | Production build ko locally preview karta hai |
+| `npm run lint` | ESLint errors check karta hai |
+
+## Images Add ya Replace Karna
+
+- Naye thumbnails ko `src/images/small/` mein aur large images ko `src/images/large/` mein place karein.
+- Naming convention `simg1.jpg` se `simg16.jpg` aur `img1.jpg` se `img16.jpg` rakhein.
+- [src/App.jsx](src/App.jsx) mein corresponding imports aur `images` array entries add/update karein.
+
+## Production Build
+
+```bash
+npm run build
+```
+
+Build output `dist/` directory mein generate hota hai.
